@@ -1170,6 +1170,7 @@
 //   )
 // }
 
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import {
   BookOpen,
@@ -1185,10 +1186,13 @@ import {
   Briefcase,
   CheckCircle2,
   ArrowUpRight,
+  ZoomIn,
+  X,
 } from 'lucide-react'
 
 import profileDusty from './assets/profile_dusty.jpeg'
-import hrDashboard from './assets/dashboard_page1_overview.jpeg'
+import hrDashboardP1 from './assets/Attrition Employee Analysis_pages-to-jpg-0001.jpg'
+import hrDashboardP2 from './assets/Attrition Employee Analysis_pages-to-jpg-0002.jpg'
 import mcDuduk from './assets/mc_duduk.jpeg'
 import mcDiskusi from './assets/mc_diskusi.jpeg'
 import mcWmk from './assets/mc_wmk.jpeg'
@@ -1410,6 +1414,24 @@ const fadeUp = {
 }
 
 export default function App() {
+  const [hrPage, setHrPage] = useState('overview')
+  const [zoomOpen, setZoomOpen] = useState(false)
+
+  const currentHrImg = hrPage === 'overview' ? hrDashboardP1 : hrDashboardP2
+  const currentHrAlt =
+    hrPage === 'overview'
+      ? 'HR Employee Attrition Dashboard Page 1 - Overview'
+      : 'HR Employee Attrition Dashboard Page 2 - Diagnostics & Action Plan'
+
+  useEffect(() => {
+    if (!zoomOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setZoomOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [zoomOpen])
+
   return (
     <div className="min-h-screen bg-[#FBFBF9] text-[#1E2B38] font-sans selection:bg-[#5B7C99]/20 selection:text-[#1E2B38]">
       {/* HEADER */}
@@ -1696,30 +1718,81 @@ export default function App() {
                 </div>
               </div>
 
+              {/* KOLOM KANAN: DASHBOARD TOGGLE + ZOOM */}
               <div className="lg:col-span-5 border border-[#5B7C99]/30 bg-[#F2F5F8] p-5 space-y-4">
-                <div className="flex items-center justify-between border-b border-[#5B7C99]/20 pb-3 text-[11px] font-medium text-[#5B7C99]">
-                  <span className="uppercase tracking-wider">Dashboard Preview · Page 1</span>
-                  <span>1,470 Records</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#5B7C99]/20 pb-3 text-[11px] font-medium text-[#5B7C99]">
+                  <span className="uppercase tracking-wider">Dashboard Preview</span>
+                  <div className="flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setHrPage('overview')}
+                      className={`px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider transition ${
+                        hrPage === 'overview'
+                          ? 'bg-[#5B7C99] text-white'
+                          : 'bg-white text-[#5B7C99] border border-[#5B7C99]/30 hover:bg-[#EBF1F6]'
+                      }`}
+                    >
+                      Page 1
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setHrPage('diagnostics')}
+                      className={`px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider transition ${
+                        hrPage === 'diagnostics'
+                          ? 'bg-[#5B7C99] text-white'
+                          : 'bg-white text-[#5B7C99] border border-[#5B7C99]/30 hover:bg-[#EBF1F6]'
+                      }`}
+                    >
+                      Page 2
+                    </button>
+                  </div>
                 </div>
-                <img
-                  src={hrDashboard}
-                  alt="HR Employee Attrition Dashboard Page 1"
-                  className="h-auto w-full border border-[#1E2B38]/15 bg-white"
-                />
+
+                <button
+                  type="button"
+                  onClick={() => setZoomOpen(true)}
+                  className="group relative block w-full text-left"
+                  title="Klik untuk memperbesar"
+                >
+                  <img
+                    src={currentHrImg}
+                    alt={currentHrAlt}
+                    className="h-auto max-h-[420px] w-full object-contain border border-[#1E2B38]/15 bg-white"
+                  />
+                  <span className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-mono text-[#5B7C99] underline underline-offset-2 group-hover:text-[#1E2B38]">
+                    <ZoomIn size={11} /> Klik untuk zoom detail
+                  </span>
+                </button>
 
                 <div className="grid grid-cols-2 gap-2.5 text-xs text-[#1E2B38]">
-                  <div className="bg-white border border-[#1E2B38]/10 p-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setHrPage('overview')}
+                    className={`text-left border p-2.5 transition ${
+                      hrPage === 'overview'
+                        ? 'bg-white border-[#5B7C99]'
+                        : 'bg-white/60 border-[#1E2B38]/10 hover:border-[#5B7C99]/50'
+                    }`}
+                  >
                     <p className="font-semibold text-[11px]">Page 1 · Overview</p>
                     <p className="mt-0.5 text-[10px] text-[#4B5563]">
-                      Attrition %, income &amp; cohorts
+                      1,470 rows &amp; KPIs
                     </p>
-                  </div>
-                  <div className="bg-white border border-[#1E2B38]/10 p-2.5">
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHrPage('diagnostics')}
+                    className={`text-left border p-2.5 transition ${
+                      hrPage === 'diagnostics'
+                        ? 'bg-white border-[#5B7C99]'
+                        : 'bg-white/60 border-[#1E2B38]/10 hover:border-[#5B7C99]/50'
+                    }`}
+                  >
                     <p className="font-semibold text-[11px]">Page 2 · Diagnostics</p>
                     <p className="mt-0.5 text-[10px] text-[#4B5563]">
-                      Decomposition &amp; Key Influencers
+                      Drivers &amp; action plan
                     </p>
-                  </div>
+                  </button>
                 </div>
               </div>
             </motion.article>
@@ -2204,6 +2277,35 @@ export default function App() {
       <footer className="border-t border-white/10 bg-[#18232E] py-5 text-center text-[11px] text-slate-400">
         © 2026 Dian Ayu Fauziah — Data Analytics Portfolio
       </footer>
+
+      {/* LIGHTBOX ZOOM MODAL */}
+      {zoomOpen && (
+        <div
+          onClick={() => setZoomOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[90vh] max-w-5xl w-full overflow-auto bg-white p-4 space-y-3"
+          >
+            <div className="flex items-center justify-between border-b pb-2 text-xs">
+              <span className="font-semibold text-[#1E2B38]">{currentHrAlt}</span>
+              <button
+                type="button"
+                onClick={() => setZoomOpen(false)}
+                className="inline-flex items-center gap-1 bg-[#1E2B38] px-3 py-1 text-white hover:bg-[#5B7C99]"
+              >
+                <X size={13} /> Tutup
+              </button>
+            </div>
+            <img
+              src={currentHrImg}
+              alt={currentHrAlt}
+              className="h-auto w-full object-contain"
+            />
+          </div>
+        </div>
+      )}
     </div>
   )
 }
