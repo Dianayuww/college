@@ -1702,31 +1702,6 @@ export default function App() {
                   </span>
                 </div>
               </div>
-
-              <div className="lg:col-span-5 border border-[#5B7C99]/30 bg-[#F2F5F8] p-5 space-y-4">
-  <div className="flex items-center justify-between border-b border-[#5B7C99]/20 pb-3 text-[11px] font-medium text-[#5B7C99]">
-    <span className="uppercase tracking-wider">Dashboard Preview · Page 1</span>
-    <span>1,470 Records</span>
-  </div>
-
-  <img
-    src={hrDashboard}
-    alt="HR Employee Attrition Dashboard Page 1"
-    className="aspect-[16/10] w-full object-cover border border-[#1E2B38]/15"
-  />
-
-  <div className="grid grid-cols-2 gap-2.5 text-xs text-[#1E2B38]">
-    <div className="bg-white border border-[#1E2B38]/10 p-2.5">
-      <p className="font-semibold text-[11px]">Page 1 · Overview</p>
-      <p className="mt-0.5 text-[10px] text-[#4B5563]">Attrition %, income &amp; cohorts</p>
-    </div>
-    <div className="bg-white border border-[#1E2B38]/10 p-2.5">
-      <p className="font-semibold text-[11px]">Page 2 · Diagnostics</p>
-      <p className="mt-0.5 text-[10px] text-[#4B5563]">Decomposition &amp; Key Influencers</p>
-    </div>
-  </div>
-</div>
-
               <div className="lg:col-span-5 border border-[#5B7C99]/30 bg-[#F2F5F8] p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-[#5B7C99]/20 pb-3 text-[11px] font-medium text-[#5B7C99]">
                   <span className="uppercase tracking-wider">Semantic Model &amp; Pages</span>
