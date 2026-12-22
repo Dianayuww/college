@@ -1170,7 +1170,6 @@
 //   )
 // }
 
-
 import { motion } from 'framer-motion'
 import {
   BookOpen,
@@ -1188,6 +1187,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react'
 
+import profileDusty from './assets/profile_dusty.jpeg'
 import mcDuduk from './assets/mc_duduk.jpeg'
 import mcDiskusi from './assets/mc_diskusi.jpeg'
 import mcWmk from './assets/mc_wmk.jpeg'
@@ -1200,7 +1200,6 @@ import majadigiLogo from './assets/majadigi.png'
 import hmpImage from './assets/humas2.jpeg'
 import wmImage from './assets/wmk all.jpeg'
 import banacleImage from './assets/banacle2.jpeg'
-import aku2 from './assets/aku8.png'
 
 // Jika sudah punya screenshot Power BI lokal, tinggal uncomment & ganti src-nya:
 // import hrDashboard from './assets/hr_attrition.png'
@@ -1440,74 +1439,76 @@ export default function App() {
       </header>
 
       <main>
-        {/* 01 · HERO (SPLIT EDITORIAL) */}
-        <section id="home" className="px-6 pt-16 pb-20 md:pt-24 md:pb-24">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-12">
-            <div className="md:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 border-l-2 border-[#5B7C99] pl-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#5B7C99]">
-                Data Analytics · BI · Forecasting
-              </div>
-
-              <h1 className="font-serif text-5xl leading-[1.08] tracking-tight text-[#1E2B38] md:text-6xl lg:text-7xl">
-                Turning raw data into{' '}
-                <span className="italic text-[#5B7C99]">clear business</span> decisions.
-              </h1>
-
-              <p className="max-w-xl text-base leading-relaxed text-[#4B5563] md:text-lg">
-                Hi, I’m <strong>Dian Ayu Fauziah</strong> — Data Science graduate from Universitas Negeri Surabaya (GPA 3.70/4.00) with 10 months of internship experience building public-sector dashboards at SEAL × Diskominfo East Java.
+        {/* 01 · HERO (CENTERED EDITORIAL MASTHEAD + DUSTY BLUE PHOTO BLEND) */}
+        <section
+          id="home"
+          className="border-b border-[#5B7C99]/20 bg-gradient-to-b from-[#FBFBF9] via-[#F4F7FA] to-[#EBF1F6]/70 px-6 py-16 md:py-24"
+        >
+          <div className="mx-auto max-w-5xl">
+            <div className="flex flex-col items-center text-center space-y-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#5B7C99]">
+                Data Analyst · SQL · Python · Power BI
               </p>
 
-              <div className="flex flex-wrap gap-3 pt-1 text-xs font-medium text-[#1E2B38]">
-                {['SQL (PostgreSQL / MySQL)', 'Python (Pandas)', 'Power BI & DAX', 'MS Excel', 'Metabase'].map(
-                  (pill) => (
-                    <span
-                      key={pill}
-                      className="border border-[#5B7C99]/30 bg-[#F2F5F8] px-3 py-1"
-                    >
-                      {pill}
-                    </span>
-                  )
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-5 pt-4">
-                <a
-                  href="#featured-projects"
-                  className="inline-flex items-center gap-2 bg-[#1E2B38] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#5B7C99]"
-                >
-                  Explore Case Studies <ArrowUpRight size={14} />
-                </a>
-                <a
-                  href="https://github.com/Dianayuww"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 border-b border-[#5B7C99] pb-1 text-xs font-semibold uppercase tracking-widest text-[#5B7C99] transition hover:text-[#1E2B38]"
-                >
-                  GitHub Profile ↗
-                </a>
-              </div>
+              <h1 className="max-w-3xl font-serif text-4xl leading-[1.1] text-[#1E2B38] sm:text-6xl">
+                Dian Ayu Fauziah turns messy data into{' '}
+                <span className="italic text-[#5B7C99]">calm, decisive</span> action.
+              </h1>
             </div>
 
-            <div className="md:col-span-5">
-              <div className="relative mx-auto max-w-sm border border-[#5B7C99]/30 bg-[#F2F5F8] p-3">
-                <img
-                  src={aku2}
-                  alt="Dian Ayu Fauziah"
-                  className="aspect-[4/5] w-full object-cover object-top"
-                />
-                <div className="mt-3 grid grid-cols-3 divide-x divide-[#5B7C99]/25 border-t border-[#5B7C99]/25 pt-3 text-center tabular-nums">
-                  <div>
-                    <p className="font-serif text-lg font-bold text-[#1E2B38]">3.70</p>
-                    <p className="text-[10px] uppercase tracking-wider text-[#4B5563]">GPA / 4.00</p>
-                  </div>
-                  <div>
-                    <p className="font-serif text-lg font-bold text-[#1E2B38]">10 Mos</p>
-                    <p className="text-[10px] uppercase tracking-wider text-[#4B5563]">SEAL Intern</p>
-                  </div>
-                  <div>
-                    <p className="font-serif text-lg font-bold text-[#1E2B38]">2</p>
-                    <p className="text-[10px] uppercase tracking-wider text-[#4B5563]">Publications</p>
-                  </div>
+            <div className="mt-12 grid items-center gap-8 md:grid-cols-12">
+              <div className="md:col-span-4 mx-auto w-full max-w-[260px]">
+                <div className="relative border border-[#5B7C99]/35 bg-[#EBF1F6] p-2.5">
+                  <img
+                    src={profileDusty}
+                    alt="Dian Ayu Fauziah"
+                    className="aspect-square w-full object-cover object-top mix-blend-multiply"
+                  />
+                </div>
+              </div>
+
+              <div className="md:col-span-8 space-y-5 md:pl-4">
+                <p className="text-sm leading-relaxed text-[#4B5563] md:text-base">
+                  Data Science graduate from UNESA (GPA 3.70/4.00) with 10 months at{' '}
+                  <strong className="font-medium text-[#1E2B38]">SEAL × Diskominfo East Java</strong>.
+                  Experienced in SQL staging, Python forecasting, and executive dashboards across
+                  HR attrition, retail margins, and public-sector KPIs.
+                </p>
+
+                <div className="flex flex-wrap gap-2.5 text-xs font-medium text-[#1E2B38]">
+                  {['SQL (PostgreSQL / MySQL)', 'Python (Pandas)', 'Power BI & DAX', 'MS Excel', 'Metabase'].map(
+                    (pill) => (
+                      <span
+                        key={pill}
+                        className="border border-[#5B7C99]/30 bg-white/80 px-3 py-1"
+                      >
+                        {pill}
+                      </span>
+                    )
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <a
+                    href="#featured-projects"
+                    className="inline-flex items-center gap-1.5 bg-[#1E2B38] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#5B7C99]"
+                  >
+                    View Case Studies <ArrowUpRight size={14} />
+                  </a>
+                  <a
+                    href="#contact"
+                    className="border border-[#5B7C99]/50 bg-white/80 px-5 py-3 text-xs font-semibold uppercase tracking-widest text-[#1E2B38] transition hover:border-[#5B7C99] hover:text-[#5B7C99]"
+                  >
+                    Get in Touch
+                  </a>
+                  <a
+                    href="https://github.com/Dianayuww"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 border-b border-[#5B7C99] pb-0.5 text-xs font-semibold uppercase tracking-widest text-[#5B7C99] transition hover:text-[#1E2B38]"
+                  >
+                    GitHub ↗
+                  </a>
                 </div>
               </div>
             </div>
@@ -1561,7 +1562,10 @@ export default function App() {
         {/* 03 · FEATURED CASE STUDIES (POWER BI HR + EXCEL RETAIL) */}
         <section id="featured-projects" className="px-6 py-24">
           <div className="mx-auto max-w-6xl">
-            <motion.div {...fadeUp} className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-[#5B7C99]/30 pb-6">
+            <motion.div
+              {...fadeUp}
+              className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-[#5B7C99]/30 pb-6"
+            >
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#5B7C99]">
                   02 · Featured Case Studies
@@ -1763,370 +1767,5 @@ export default function App() {
                     <span className="font-mono text-[#E29578]">80 removed</span>
                   </li>
                   <li className="flex justify-between border-b border-white/10 pb-2">
-                    <span>Gender spelling variants</span>
-                    <span className="font-mono text-emerald-300">11 standardized</span>
-                  </li>
-                  <li className="flex justify-between">
-                    <span>Quantity = 999 outlier</span>
-                    <span className="font-mono text-amber-300">Flagged &amp; excluded</span>
-                  </li>
-                </ul>
-              </div>
-            </motion.article>
-          </div>
-        </section>
-
-        {/* 04 · RESEARCH & FORECASTING (INDEX ROWS) */}
-        <section id="data-projects" className="border-t border-[#5B7C99]/20 bg-[#F2F5F8]/50 px-6 py-24">
-          <div className="mx-auto max-w-6xl">
-            <motion.div {...fadeUp} className="mb-10">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#5B7C99]">
-                03 · Selected Research &amp; Forecasting
-              </p>
-              <h2 className="mt-2 font-serif text-4xl text-[#1E2B38]">
-                Data Science &amp; Analytics Index
-              </h2>
-            </motion.div>
-
-            <div className="divide-y divide-[#5B7C99]/25 border-y border-[#5B7C99]/25">
-              {dataProjects.map((project) => (
-                <motion.article
-                  {...fadeUp}
-                  key={project.id}
-                  className="grid gap-6 py-8 md:grid-cols-12 items-start transition hover:bg-white/60 md:px-4"
-                >
-                  <div className="md:col-span-1 font-mono text-sm font-semibold text-[#5B7C99]">
-                    {project.id}
-                  </div>
-
-                  <div className="md:col-span-3">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="aspect-[16/10] w-full object-cover border border-[#1E2B38]/10"
-                    />
-                  </div>
-
-                  <div className="md:col-span-6 space-y-2">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5B7C99]">
-                      {project.category}
-                    </p>
-                    <h3 className="font-serif text-2xl text-[#1E2B38]">{project.title}</h3>
-                    <p className="text-xs leading-relaxed text-[#4B5563]">{project.description}</p>
-                    <p className="text-xs italic text-[#1E2B38]">→ {project.outcome}</p>
-                  </div>
-
-                  <div className="md:col-span-2 flex flex-wrap md:flex-col items-start md:items-end gap-2">
-                    {project.links.map((l) => (
-                      <a
-                        key={l.label}
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 border-b border-[#5B7C99]/50 pb-0.5 text-xs font-semibold text-[#5B7C99] transition hover:border-[#1E2B38] hover:text-[#1E2B38]"
-                      >
-                        {l.label} <ExternalLink size={11} />
-                      </a>
-                    ))}
-                  </div>
-                </motion.article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 05 · EXPERIENCE (SEAL × DISKOMINFO) */}
-        <section id="experience" className="px-6 py-24">
-          <div className="mx-auto max-w-6xl">
-            <motion.div {...fadeUp} className="mb-10">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#5B7C99]">
-                04 · Experience
-              </p>
-              <h2 className="mt-2 font-serif text-4xl text-[#1E2B38]">
-                Public Sector Impact
-              </h2>
-            </motion.div>
-
-            <motion.article
-              {...fadeUp}
-              className="border border-[#5B7C99]/30 bg-white p-6 md:p-10 space-y-6"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#5B7C99]/20 pb-5">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#5B7C99]">
-                    SEAL × Diskominfo Provinsi Jawa Timur
-                  </p>
-                  <h3 className="mt-1 font-serif text-3xl text-[#1E2B38]">
-                    Data Analyst Intern
-                  </h3>
-                  <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#4B5563]">
-                    <MapPin size={12} className="text-[#5B7C99]" />
-                    Surabaya, East Java · Hybrid / Onsite
-                  </p>
-                </div>
-                <span className="border border-[#5B7C99]/30 bg-[#F2F5F8] px-3 py-1 text-xs font-semibold text-[#1E2B38]">
-                  Feb – Dec 2025
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#5B7C99]/15 pb-5">
-                <div className="flex items-center gap-5">
-                  <img src={sealLogo} alt="SEAL" className="h-8 object-contain" />
-                  <span className="text-xs text-[#5B7C99]">×</span>
-                  <img src={kominfoLogo} alt="Diskominfo Jatim" className="h-10 object-contain" />
-                  <span className="text-xs text-[#5B7C99]">×</span>
-                  <img src={majadigiLogo} alt="MajaDigi" className="h-8 object-contain" />
-                </div>
-                <a
-                  href="https://majadigi.jatimprov.go.id/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-[#5B7C99] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1E2B38]"
-                >
-                  Visit MajaDigi <ExternalLink size={12} />
-                </a>
-              </div>
-
-              <div className="grid gap-4 md:grid-cols-3 text-xs">
-                <div className="border-l-2 border-[#5B7C99] pl-3">
-                  <p className="uppercase tracking-wider text-[#5B7C99]">Scope</p>
-                  <p className="mt-1 font-serif text-lg font-bold text-[#1E2B38]">6 Public Sectors</p>
-                  <p className="text-[#4B5563]">Health, Finance, Agro, Education, Infra, Industry</p>
-                </div>
-                <div className="border-l-2 border-[#5B7C99] pl-3">
-                  <p className="uppercase tracking-wider text-[#5B7C99]">Pipeline</p>
-                  <p className="mt-1 font-serif text-lg font-bold text-[#1E2B38]">SQL · API · Python</p>
-                  <p className="text-[#4B5563]">Multi-OPD &amp; BPS extraction and QA</p>
-                </div>
-                <div className="border-l-2 border-[#5B7C99] pl-3">
-                  <p className="uppercase tracking-wider text-[#5B7C99]">Program</p>
-                  <p className="mt-1 font-serif text-lg font-bold text-[#1E2B38]">99-Day Governor</p>
-                  <p className="text-[#4B5563]">East Java MajaDigi Super App</p>
-                </div>
-              </div>
-
-              <ul className="space-y-2.5 text-sm leading-relaxed text-[#4B5563]">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={15} className="mt-0.5 flex-shrink-0 text-[#5B7C99]" />
-                  <span>
-                    Served as primary <strong>PIC for 6 public-facing Metabase dashboards</strong>, translating agency KPIs into clear visual layouts.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={15} className="mt-0.5 flex-shrink-0 text-[#5B7C99]" />
-                  <span>
-                    Queried multi-agency OPD databases via <strong>SQL (DBeaver/Navicat)</strong>, gathered BPS references, and assisted Data Scientists testing REST APIs via Postman.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={15} className="mt-0.5 flex-shrink-0 text-[#5B7C99]" />
-                  <span>
-                    Performed <strong>data cleaning, format standardization, and reconciliation</strong> in Python (Pandas) prior to dashboard deployment.
-                  </span>
-                </li>
-              </ul>
-            </motion.article>
-          </div>
-        </section>
-
-        {/* 06 · LEADERSHIP, SPEAKING & PR (CURATED STRIP) */}
-        <section id="creative-pr" className="border-t border-[#5B7C99]/20 bg-[#F2F5F8]/50 px-6 py-20">
-          <div className="mx-auto max-w-6xl">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#5B7C99]">
-                  05 · Leadership &amp; Beyond Data
-                </p>
-                <h2 className="mt-2 font-serif text-3xl text-[#1E2B38]">
-                  Communication, PR &amp; Innovation
-                </h2>
-              </div>
-              <p className="max-w-sm text-xs text-[#4B5563]">
-                Bridging analytical rigor with stakeholder communication, public speaking, and entrepreneurship.
-              </p>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {organizationProjects.map((work) => (
-                <article key={work.id} className="border border-[#5B7C99]/25 bg-white p-4 flex flex-col justify-between">
-                  <div>
-                    <img
-                      src={work.image}
-                      alt={work.title}
-                      className="aspect-[16/10] w-full object-cover"
-                    />
-                    <p className="mt-4 text-[10px] font-semibold uppercase tracking-wider text-[#5B7C99]">
-                      {work.organization} · {work.period}
-                    </p>
-                    <h3 className="mt-1 font-serif text-xl text-[#1E2B38]">{work.title}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#4B5563]">{work.description}</p>
-                  </div>
-                  {work.link && (
-                    <a
-                      href={work.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B7C99] underline underline-offset-4 hover:text-[#1E2B38]"
-                    >
-                      <ShoppingBag size={12} /> Shop Banacle ↗
-                    </a>
-                  )}
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-              {[
-                { img: mcDuduk, label: 'Master of Ceremonies' },
-                { img: mcWmk, label: 'WMK Batch 3 Showcase' },
-                { img: mcDiskusi, label: 'Moderator & Speaker' },
-                { img: mcStage, label: 'Stage Director & MC' },
-              ].map((item) => (
-                <div key={item.label} className="border border-[#5B7C99]/20 bg-white p-2">
-                  <img src={item.img} alt={item.label} className="aspect-[4/5] w-full object-cover" />
-                  <p className="mt-2 text-center font-serif text-xs text-[#1E2B38]">{item.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 07 · SKILLS & CERTIFICATIONS */}
-        <section id="skills" className="px-6 py-24">
-          <div className="mx-auto max-w-6xl space-y-20">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#5B7C99]">
-                06 · Capabilities
-              </p>
-              <h2 className="mt-2 font-serif text-4xl text-[#1E2B38]">
-                Technical Toolkit
-              </h2>
-
-              <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-                {[
-                  {
-                    icon: <Database size={18} />,
-                    title: 'Analysis & SQL',
-                    items: ['SQL (PostgreSQL, MySQL)', 'Python (Pandas, NumPy)', 'MS Excel (Pivot, XLOOKUP)', 'Data Cleaning & Audit'],
-                  },
-                  {
-                    icon: <PieChart size={18} />,
-                    title: 'BI & Visualization',
-                    items: ['Power BI (Power Query, DAX)', 'Metabase Dashboards', 'Tableau & Looker Studio', 'Executive KPI Reporting'],
-                  },
-                  {
-                    icon: <Server size={18} />,
-                    title: 'Pipeline & ML',
-                    items: ['DBeaver & Navicat', 'Postman REST APIs', 'Scikit-learn, XGBoost', 'Prophet, LSTM & GRU'],
-                  },
-                  {
-                    icon: <Briefcase size={18} />,
-                    title: 'Domain & Soft Skills',
-                    items: ['Retail Margin & Return KPI', 'COGS & Pricing Analysis', 'Public Relations Lead', 'Stakeholder Storytelling'],
-                  },
-                ].map((cat) => (
-                  <div key={cat.title} className="border-t-2 border-[#5B7C99]/40 pt-4">
-                    <div className="flex items-center gap-2 text-[#5B7C99]">
-                      {cat.icon}
-                      <h3 className="font-serif text-lg font-bold text-[#1E2B38]">{cat.title}</h3>
-                    </div>
-                    <ul className="mt-4 space-y-2 text-xs text-[#4B5563]">
-                      {cat.items.map((it) => (
-                        <li key={it} className="flex items-center gap-2">
-                          <span className="h-1 w-1 rounded-full bg-[#5B7C99]" />
-                          <span>{it}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div id="certifications">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#5B7C99]">
-                07 · Credentials
-              </p>
-              <h2 className="mt-2 font-serif text-3xl text-[#1E2B38]">
-                Certifications &amp; Badges
-              </h2>
-
-              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {certificationsBadges.map((cert) => (
-                  <a
-                    key={cert.title}
-                    href={cert.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between border border-[#5B7C99]/25 bg-white p-4 transition hover:border-[#5B7C99]"
-                  >
-                    <div className="flex items-center gap-3">
-                      <img src={cert.logo} alt={cert.issuer} className="h-6 w-6 object-contain" />
-                      <div>
-                        <p className="text-xs font-semibold text-[#1E2B38] group-hover:text-[#5B7C99]">
-                          {cert.title}
-                        </p>
-                        <p className="text-[11px] text-[#4B5563]">
-                          {cert.issuer} · {cert.year}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="text-xs text-[#5B7C99]">↗</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 08 · CONTACT */}
-        <section id="contact" className="bg-[#1E2B38] px-6 py-20 text-[#FBFBF9]">
-          <div className="mx-auto max-w-4xl text-center space-y-6">
-            <p className="text-xs uppercase tracking-[0.25em] text-[#A7C1D6]">Let’s Connect</p>
-            <h2 className="font-serif text-4xl md:text-5xl">
-              Open to Data Analyst &amp; Business Intelligence roles.
-            </h2>
-            <p className="text-sm text-slate-300">
-              Based in Serang, Banten · Open to Relocation
-            </p>
-
-            <div className="flex flex-wrap justify-center gap-6 pt-2 text-xs">
-              <a href="mailto:dianayufauziahh@gmail.com" className="inline-flex items-center gap-2 hover:text-[#A7C1D6]">
-                <Mail size={14} /> dianayufauziahh@gmail.com
-              </a>
-              <a
-                href="https://www.linkedin.com/in/dian-ayu-fauziah-986708311/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#A7C1D6]"
-              >
-                <Linkedin size={14} /> LinkedIn
-              </a>
-              <a
-                href="https://github.com/Dianayuww"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#A7C1D6]"
-              >
-                <Github size={14} /> GitHub
-              </a>
-              <a
-                href="https://died-iaryyy.medium.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#A7C1D6]"
-              >
-                <BookOpen size={14} /> Medium
-              </a>
-            </div>
-            <p className="text-xs text-slate-400">+62 851-8466-5784</p>
-          </div>
-        </section>
-      </main>
-
-      <footer className="border-t border-white/10 bg-[#18232E] py-5 text-center text-[11px] text-slate-400">
-        © 2026 Dian Ayu Fauziah — Data Analytics Portfolio
-      </footer>
-    </div>
-  )
+                    <span>Gender spelling variants
 }
