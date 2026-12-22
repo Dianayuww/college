@@ -1202,7 +1202,7 @@ import wmImage from './assets/wmk all.jpeg'
 import banacleImage from './assets/banacle2.jpeg'
 
 // Jika sudah punya screenshot Power BI lokal, tinggal uncomment & ganti src-nya:
-// import hrDashboard from './assets/hr_attrition.png'
+import hrDashboard from './assets/dashboard_page1_overview.jpeg'
 
 const navItems = [
   { label: 'About', href: '#about' },
@@ -1439,12 +1439,22 @@ export default function App() {
       </header>
 
       <main>
-        {/* 01 · HERO (CENTERED EDITORIAL MASTHEAD + DUSTY BLUE PHOTO BLEND) */}
+        {/* 01 · HERO (CENTERED EDITORIAL MASTHEAD + SOFT FADE PHOTO & ACCENTS) */}
         <section
           id="home"
-          className="border-b border-[#5B7C99]/20 bg-gradient-to-b from-[#FBFBF9] via-[#F4F7FA] to-[#EBF1F6]/70 px-6 py-16 md:py-24"
+          className="relative overflow-hidden border-b border-[#5B7C99]/20 bg-gradient-to-b from-[#FBFBF9] via-[#F4F7FA] to-[#EBF1F6]/80 px-6 py-16 md:py-24"
         >
-          <div className="mx-auto max-w-5xl">
+          {/* Hiasan dot tipis di pojok kanan atas */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-8 top-10 hidden grid-cols-5 gap-2.5 opacity-35 md:grid"
+          >
+            {Array.from({ length: 20 }).map((_, i) => (
+              <span key={i} className="h-1 w-1 rounded-full bg-[#5B7C99]" />
+            ))}
+          </div>
+
+          <div className="relative mx-auto max-w-5xl">
             <div className="flex flex-col items-center text-center space-y-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#5B7C99]">
                 Data Analyst · SQL · Python · Power BI
@@ -1456,17 +1466,54 @@ export default function App() {
               </h1>
             </div>
 
-            <div className="mt-12 grid items-center gap-8 md:grid-cols-12">
-              <div className="md:col-span-4 mx-auto w-full max-w-[260px]">
-                <div className="relative border border-[#5B7C99]/35 bg-[#EBF1F6] p-2.5">
-                  <img
-                    src={profileDusty}
-                    alt="Dian Ayu Fauziah"
-                    className="aspect-square w-full object-cover object-top mix-blend-multiply"
+            <div className="mt-12 grid items-center gap-10 md:grid-cols-12">
+              {/* FOTO NYATU + HIASAN MINIMAL */}
+              <div className="md:col-span-4 mx-auto w-full max-w-[270px]">
+                <div className="relative">
+                  {/* Offset arch tipis di belakang */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -right-2.5 -top-2.5 h-full w-full rounded-t-full border border-[#5B7C99]/40"
                   />
+
+                  {/* Aksen sparkle kecil */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -left-4 top-6 z-20 text-lg text-[#5B7C99]"
+                  >
+                    ✦
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-3 bottom-10 z-20 text-xs text-[#B85D43]"
+                  >
+                    ✦
+                  </span>
+
+                  {/* Frame melengkung + fade bawah biar putihnya melebur */}
+                  <div className="relative overflow-hidden rounded-t-full bg-[#EBF1F6] pt-3">
+                    <img
+                      src={profileDusty}
+                      alt="Dian Ayu Fauziah"
+                      style={{
+                        WebkitMaskImage:
+                          'linear-gradient(to bottom, black 72%, transparent 100%)',
+                        maskImage:
+                          'linear-gradient(to bottom, black 72%, transparent 100%)',
+                      }}
+                      className="aspect-square w-full object-cover object-top mix-blend-multiply"
+                    />
+                  </div>
+
+                  {/* Garis caption tipis ala blueprint */}
+                  <div className="mt-2 flex items-center justify-between border-t border-[#5B7C99]/30 pt-2 text-[10px] font-mono uppercase tracking-wider text-[#5B7C99]">
+                    <span>S.Si · 3.70</span>
+                    <span>SEAL × Diskominfo</span>
+                  </div>
                 </div>
               </div>
 
+              {/* TEKS & CTA */}
               <div className="md:col-span-8 space-y-5 md:pl-4">
                 <p className="text-sm leading-relaxed text-[#4B5563] md:text-base">
                   Data Science graduate from UNESA (GPA 3.70/4.00) with 10 months at{' '}
