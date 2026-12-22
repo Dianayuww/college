@@ -1201,8 +1201,8 @@ import hmpImage from './assets/humas2.jpeg'
 import wmImage from './assets/wmk all.jpeg'
 import banacleImage from './assets/banacle2.jpeg'
 
-// Jika sudah punya screenshot Power BI lokal, tinggal uncomment & ganti src-nya:
-import hrDashboard from './assets/dashboard_page1_overview.jpeg'
+// Kalau sudah menyalin screenshot HR Attrition ke repo ini, uncomment & ganti URL di Case 01:
+// import hrDashboard from './assets/dashboard_page1_overview.jpeg'
 
 const navItems = [
   { label: 'About', href: '#about' },
@@ -1455,14 +1455,14 @@ export default function App() {
           </div>
 
           <div className="relative mx-auto max-w-5xl">
-            <div className="flex flex-col items-center text-center space-y-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#5B7C99]">
-                Data Analyst · SQL · Python · Power BI
+            <div className="flex flex-col items-center text-center space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#5B7C99]">
+                Dian Ayu Fauziah · Data Analyst
               </p>
 
               <h1 className="max-w-3xl font-serif text-4xl leading-[1.1] text-[#1E2B38] sm:text-6xl">
-                Dian Ayu Fauziah turns messy data into{' '}
-                <span className="italic text-[#5B7C99]">calm, decisive</span> action.
+                Clarity out of complexity, built for{' '}
+                <span className="italic text-[#5B7C99]">decisions.</span>
               </h1>
             </div>
 
@@ -1507,7 +1507,7 @@ export default function App() {
 
                   {/* Garis caption tipis ala blueprint */}
                   <div className="mt-2 flex items-center justify-between border-t border-[#5B7C99]/30 pt-2 text-[10px] font-mono uppercase tracking-wider text-[#5B7C99]">
-                    <span>S.Si.D. · 3.70</span>
+                    <span>S.Si · 3.70</span>
                     <span>SEAL × Diskominfo</span>
                   </div>
                 </div>
@@ -1516,10 +1516,9 @@ export default function App() {
               {/* TEKS & CTA */}
               <div className="md:col-span-8 space-y-5 md:pl-4">
                 <p className="text-sm leading-relaxed text-[#4B5563] md:text-base">
-                  Data Science graduate from UNESA (GPA 3.70/4.00) with 10 months at{' '}
+                  Data Science graduate from UNESA (GPA 3.70) with 10 months at{' '}
                   <strong className="font-medium text-[#1E2B38]">SEAL × Diskominfo East Java</strong>.
-                  Experienced in SQL staging, Python forecasting, and executive dashboards across
-                  HR attrition, retail margins, and public-sector KPIs.
+                  I turn SQL pipelines, Python models, and BI dashboards into clear operational calls.
                 </p>
 
                 <div className="flex flex-wrap gap-2.5 text-xs font-medium text-[#1E2B38]">
