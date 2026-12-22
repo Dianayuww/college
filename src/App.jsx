@@ -1507,7 +1507,7 @@ export default function App() {
 
                   {/* Garis caption tipis ala blueprint */}
                   <div className="mt-2 flex items-center justify-between border-t border-[#5B7C99]/30 pt-2 text-[10px] font-mono uppercase tracking-wider text-[#5B7C99]">
-                    <span>S.Si · 3.70</span>
+                    <span>S.Si.D. · 3.70</span>
                     <span>SEAL × Diskominfo</span>
                   </div>
                 </div>
