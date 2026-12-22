@@ -1701,11 +1701,10 @@ export default function App() {
                   <span className="uppercase tracking-wider">Dashboard Preview · Page 1</span>
                   <span>1,470 Records</span>
                 </div>
-
                 <img
                   src={hrDashboard}
                   alt="HR Employee Attrition Dashboard Page 1"
-                  className="aspect-[16/10] w-full object-cover border border-[#1E2B38]/15"
+                  className="h-auto w-full border border-[#1E2B38]/15 bg-white"
                 />
 
                 <div className="grid grid-cols-2 gap-2.5 text-xs text-[#1E2B38]">
