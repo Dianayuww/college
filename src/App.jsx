@@ -1188,6 +1188,7 @@ import {
 } from 'lucide-react'
 
 import profileDusty from './assets/profile_dusty.jpeg'
+import hrDashboard from './assets/dashboard_page1_overview.jpeg'
 import mcDuduk from './assets/mc_duduk.jpeg'
 import mcDiskusi from './assets/mc_diskusi.jpeg'
 import mcWmk from './assets/mc_wmk.jpeg'
@@ -1200,9 +1201,6 @@ import majadigiLogo from './assets/majadigi.png'
 import hmpImage from './assets/humas2.jpeg'
 import wmImage from './assets/wmk all.jpeg'
 import banacleImage from './assets/banacle2.jpeg'
-
-// Kalau sudah menyalin screenshot HR Attrition ke repo ini, uncomment & ganti URL di Case 01:
-// import hrDashboard from './assets/dashboard_page1_overview.jpeg'
 
 const navItems = [
   { label: 'About', href: '#about' },
@@ -1520,11 +1518,6 @@ export default function App() {
                   SQL and Python so Power BI dashboards and public reports produce reliable insights and
                   recommendations.
                 </p>
-                {/* <p className="text-sm leading-relaxed text-[#4B5563] md:text-base">
-                  Data Science graduate from UNESA (GPA 3.70) with 10 months at{' '}
-                  <strong className="font-medium text-[#1E2B38]">SEAL × Diskominfo East Java</strong>.
-                  I turn SQL pipelines, Python models, and BI dashboards into clear operational calls.
-                </p> */}
 
                 <div className="flex flex-wrap gap-2.5 text-xs font-medium text-[#1E2B38]">
                   {['SQL (PostgreSQL / MySQL)', 'Python (Pandas)', 'Power BI & DAX', 'MS Excel', 'Metabase'].map(
@@ -1702,26 +1695,31 @@ export default function App() {
                   </span>
                 </div>
               </div>
+
               <div className="lg:col-span-5 border border-[#5B7C99]/30 bg-[#F2F5F8] p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-[#5B7C99]/20 pb-3 text-[11px] font-medium text-[#5B7C99]">
-                  <span className="uppercase tracking-wider">Semantic Model &amp; Pages</span>
+                  <span className="uppercase tracking-wider">Dashboard Preview · Page 1</span>
                   <span>1,470 Records</span>
                 </div>
-                <div className="space-y-3 text-xs text-[#1E2B38]">
-                  <div className="bg-white border border-[#1E2B38]/10 p-3">
-                    <p className="font-semibold">Page 1 · Executive Overview</p>
-                    <p className="mt-1 text-[11px] text-[#4B5563]">
-                      Headcount KPIs, Department Attrition %, Monthly Income bands, and Gender/Age distribution.
+
+                <img
+                  src={hrDashboard}
+                  alt="HR Employee Attrition Dashboard Page 1"
+                  className="aspect-[16/10] w-full object-cover border border-[#1E2B38]/15"
+                />
+
+                <div className="grid grid-cols-2 gap-2.5 text-xs text-[#1E2B38]">
+                  <div className="bg-white border border-[#1E2B38]/10 p-2.5">
+                    <p className="font-semibold text-[11px]">Page 1 · Overview</p>
+                    <p className="mt-0.5 text-[10px] text-[#4B5563]">
+                      Attrition %, income &amp; cohorts
                     </p>
                   </div>
-                  <div className="bg-white border border-[#1E2B38]/10 p-3">
-                    <p className="font-semibold">Page 2 · Root-Cause Diagnostics</p>
-                    <p className="mt-1 text-[11px] text-[#4B5563]">
-                      Decomposition Tree (Overtime → Job Role → Tenure) &amp; Key Influencers visual.
+                  <div className="bg-white border border-[#1E2B38]/10 p-2.5">
+                    <p className="font-semibold text-[11px]">Page 2 · Diagnostics</p>
+                    <p className="mt-0.5 text-[10px] text-[#4B5563]">
+                      Decomposition &amp; Key Influencers
                     </p>
-                  </div>
-                  <div className="bg-white border border-[#1E2B38]/10 p-3 font-mono text-[11px] text-[#5B7C99]">
-                    Attrition % = DIVIDE([Leavers], [Total Employees], 0)
                   </div>
                 </div>
               </div>
@@ -2120,6 +2118,96 @@ export default function App() {
               </div>
             </div>
 
+            <div id="certifications">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#5B7C99]">
+                07 · Credentials
+              </p>
+              <h2 className="mt-2 font-serif text-3xl text-[#1E2B38]">
+                Certifications &amp; Badges
+              </h2>
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {certificationsBadges.map((cert) => (
+                  <a
+                    key={cert.title}
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between border border-[#5B7C99]/25 bg-white p-4 transition hover:border-[#5B7C99]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <img src={cert.logo} alt={cert.issuer} className="h-6 w-6 object-contain" />
+                      <div>
+                        <p className="text-xs font-semibold text-[#1E2B38] group-hover:text-[#5B7C99]">
+                          {cert.title}
+                        </p>
+                        <p className="text-[11px] text-[#4B5563]">
+                          {cert.issuer} · {cert.year}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="text-xs text-[#5B7C99]">↗</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 08 · CONTACT */}
+        <section id="contact" className="bg-[#1E2B38] px-6 py-20 text-[#FBFBF9]">
+          <div className="mx-auto max-w-4xl text-center space-y-6">
+            <p className="text-xs uppercase tracking-[0.25em] text-[#A7C1D6]">Let’s Connect</p>
+            <h2 className="font-serif text-4xl md:text-5xl">
+              Open to Data Analyst &amp; Business Intelligence roles.
+            </h2>
+            <p className="text-sm text-slate-300">
+              Based in Serang, Banten · Open to Relocation
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-6 pt-2 text-xs">
+              <a
+                href="mailto:dianayufauziahh@gmail.com"
+                className="inline-flex items-center gap-2 hover:text-[#A7C1D6]"
+              >
+                <Mail size={14} /> dianayufauziahh@gmail.com
+              </a>
+              <a
+                href="https://www.linkedin.com/in/dian-ayu-fauziah-986708311/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-[#A7C1D6]"
+              >
+                <Linkedin size={14} /> LinkedIn
+              </a>
+              <a
+                href="https://github.com/Dianayuww"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-[#A7C1D6]"
+              >
+                <Github size={14} /> GitHub
+              </a>
+              <a
+                href="https://died-iaryyy.medium.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-[#A7C1D6]"
+              >
+                <BookOpen size={14} /> Medium
+              </a>
+            </div>
+            <p className="text-xs text-slate-400">+62 851-8466-5784</p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-white/10 bg-[#18232E] py-5 text-center text-[11px] text-slate-400">
+        © 2026 Dian Ayu Fauziah — Data Analytics Portfolio
+      </footer>
+    </div>
+  )
+}
             <div id="certifications">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#5B7C99]">
                 07 · Credentials
