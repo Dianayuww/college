@@ -1507,7 +1507,7 @@ export default function App() {
 
                   {/* Garis caption tipis ala blueprint */}
                   <div className="mt-2 flex items-center justify-between border-t border-[#5B7C99]/30 pt-2 text-[10px] font-mono uppercase tracking-wider text-[#5B7C99]">
-                    <span>S.Si · 3.70</span>
+                    <span>S.Si.D. · 3.70</span>
                     <span>SEAL × Diskominfo</span>
                   </div>
                 </div>
@@ -1516,10 +1516,15 @@ export default function App() {
               {/* TEKS & CTA */}
               <div className="md:col-span-8 space-y-5 md:pl-4">
                 <p className="text-sm leading-relaxed text-[#4B5563] md:text-base">
+                  S.Si.D. who prioritizes data quality before visualization—cleaning and validating records in
+                  SQL and Python so Power BI dashboards and public reports produce reliable insights and
+                  recommendations.
+                </p>
+                {/* <p className="text-sm leading-relaxed text-[#4B5563] md:text-base">
                   Data Science graduate from UNESA (GPA 3.70) with 10 months at{' '}
                   <strong className="font-medium text-[#1E2B38]">SEAL × Diskominfo East Java</strong>.
                   I turn SQL pipelines, Python models, and BI dashboards into clear operational calls.
-                </p>
+                </p> */}
 
                 <div className="flex flex-wrap gap-2.5 text-xs font-medium text-[#1E2B38]">
                   {['SQL (PostgreSQL / MySQL)', 'Python (Pandas)', 'Power BI & DAX', 'MS Excel', 'Metabase'].map(
