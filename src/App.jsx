@@ -1202,7 +1202,7 @@ import wmImage from './assets/wmk all.jpeg'
 import banacleImage from './assets/banacle2.jpeg'
 
 // Jika sudah punya screenshot Power BI lokal, tinggal uncomment & ganti src-nya:
-import hrDashboard from 'assets/dashboard_page1_overview.jpeg'
+// import hrDashboard from 'assets/dashboard_page1_overview.jpeg'
 
 const navItems = [
   { label: 'About', href: '#about' },
