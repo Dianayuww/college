@@ -1516,7 +1516,7 @@ export default function App() {
               {/* TEKS & CTA */}
               <div className="md:col-span-8 space-y-5 md:pl-4">
                 <p className="text-sm leading-relaxed text-[#4B5563] md:text-base">
-                  S.Si.D. who prioritizes data quality before visualization—cleaning and validating records in
+                  S.Si.D. who prioritizes data quality before visualization; cleaning and validating records in
                   SQL and Python so Power BI dashboards and public reports produce reliable insights and
                   recommendations.
                 </p>
