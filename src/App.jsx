@@ -1189,6 +1189,12 @@ import {
   ZoomIn,
   X,
   Phone,
+  Table2,
+  BarChart3,
+  Code2,
+  Layers,
+  Workflow,
+  Cpu,
 } from 'lucide-react'
 
 import profileDusty from './assets/profile_dusty.jpeg'
@@ -1206,7 +1212,6 @@ import majadigiLogo from './assets/majadigi.png'
 import hmpImage from './assets/humas2.jpeg'
 import wmImage from './assets/wmk all.jpeg'
 import banacleImage from './assets/banacle2.jpeg'
-// Tambahkan file PNG transparan foto duduk lo di src/assets/
 import connectSitting from './assets/connect_sitting.png'
 
 const navItems = [
@@ -1414,40 +1419,40 @@ const skillCategories = [
     icon: <Database size={18} />,
     title: 'Analysis & SQL',
     items: [
-      { label: 'SQL (PostgreSQL, MySQL)', logo: 'https://cdn.simpleicons.org/postgresql/5B7C99' },
-      { label: 'Python (Pandas, NumPy)', logo: 'https://cdn.simpleicons.org/python/5B7C99' },
-      { label: 'MS Excel (Pivot, XLOOKUP)', logo: 'https://cdn.simpleicons.org/microsoftexcel/5B7C99' },
-      { label: 'Data Cleaning & Audit', logo: null },
+      { label: 'SQL (PostgreSQL, MySQL)', icon: <Database size={14} /> },
+      { label: 'Python (Pandas, NumPy)', icon: <Code2 size={14} /> },
+      { label: 'MS Excel (Pivot, XLOOKUP)', icon: <Table2 size={14} /> },
+      { label: 'Data Cleaning & Audit', icon: <Layers size={14} /> },
     ],
   },
   {
     icon: <PieChart size={18} />,
     title: 'BI & Visualization',
     items: [
-      { label: 'Power BI (Power Query, DAX)', logo: 'https://cdn.simpleicons.org/powerbi/5B7C99' },
-      { label: 'Metabase Dashboards', logo: 'https://cdn.simpleicons.org/metabase/5B7C99' },
-      { label: 'Tableau & Looker Studio', logo: 'https://cdn.simpleicons.org/tableau/5B7C99' },
-      { label: 'Executive KPI Reporting', logo: null },
+      { label: 'Power BI (Power Query, DAX)', icon: <BarChart3 size={14} /> },
+      { label: 'Metabase Dashboards', icon: <PieChart size={14} /> },
+      { label: 'Tableau & Looker Studio', icon: <Layers size={14} /> },
+      { label: 'Executive KPI Reporting', icon: <Briefcase size={14} /> },
     ],
   },
   {
     icon: <Server size={18} />,
     title: 'Pipeline & ML',
     items: [
-      { label: 'DBeaver & Navicat', logo: 'https://cdn.simpleicons.org/dbeaver/5B7C99' },
-      { label: 'Postman REST APIs', logo: 'https://cdn.simpleicons.org/postman/5B7C99' },
-      { label: 'Scikit-learn, XGBoost', logo: 'https://cdn.simpleicons.org/scikitlearn/5B7C99' },
-      { label: 'Prophet, LSTM & GRU', logo: null },
+      { label: 'DBeaver & Navicat', icon: <Server size={14} /> },
+      { label: 'Postman REST APIs', icon: <Workflow size={14} /> },
+      { label: 'Scikit-learn, XGBoost', icon: <Cpu size={14} /> },
+      { label: 'Prophet, LSTM & GRU', icon: <Code2 size={14} /> },
     ],
   },
   {
     icon: <Briefcase size={18} />,
     title: 'Domain & Soft Skills',
     items: [
-      { label: 'Retail Margin & Return KPI', logo: null },
-      { label: 'COGS & Pricing Analysis', logo: null },
-      { label: 'Public Relations Lead', logo: null },
-      { label: 'Stakeholder Storytelling', logo: null },
+      { label: 'Retail Margin & Return KPI', icon: <BarChart3 size={14} /> },
+      { label: 'COGS & Pricing Analysis', icon: <Table2 size={14} /> },
+      { label: 'Public Relations Lead', icon: <Briefcase size={14} /> },
+      { label: 'Stakeholder Storytelling', icon: <Layers size={14} /> },
     ],
   },
 ]
@@ -1505,12 +1510,11 @@ export default function App() {
       </header>
 
       <main>
-        {/* 01 · HERO (CENTERED EDITORIAL MASTHEAD + SOFT FADE PHOTO & ACCENTS) */}
+        {/* 01 · HERO */}
         <section
           id="home"
           className="relative overflow-hidden border-b border-[#5B7C99]/20 bg-gradient-to-b from-[#FBFBF9] via-[#F4F7FA] to-[#EBF1F6]/80 px-6 py-16 md:py-24"
         >
-          {/* Hiasan dot tipis di pojok kanan atas */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute right-8 top-10 hidden grid-cols-5 gap-2.5 opacity-35 md:grid"
@@ -1533,16 +1537,12 @@ export default function App() {
             </div>
 
             <div className="mt-12 grid items-center gap-10 md:grid-cols-12">
-              {/* FOTO NYATU + HIASAN MINIMAL */}
               <div className="md:col-span-4 mx-auto w-full max-w-[270px]">
                 <div className="relative">
-                  {/* Offset arch tipis di belakang */}
                   <div
                     aria-hidden="true"
                     className="absolute -right-2.5 -top-2.5 h-full w-full rounded-t-full border border-[#5B7C99]/40"
                   />
-
-                  {/* Aksen sparkle kecil */}
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute -left-4 top-6 z-20 text-lg text-[#5B7C99]"
@@ -1556,7 +1556,6 @@ export default function App() {
                     ✦
                   </span>
 
-                  {/* Frame melengkung + fade bawah biar putihnya melebur */}
                   <div className="relative overflow-hidden rounded-t-full bg-[#EBF1F6] pt-3">
                     <img
                       src={profileDusty}
@@ -1571,7 +1570,6 @@ export default function App() {
                     />
                   </div>
 
-                  {/* Garis caption tipis ala blueprint */}
                   <div className="mt-2 flex items-center justify-between border-t border-[#5B7C99]/30 pt-2 text-[10px] font-mono uppercase tracking-wider text-[#5B7C99]">
                     <span>S.Si.D. · 3.70</span>
                     <span>DATA ANALYST · 2026</span>
@@ -1579,7 +1577,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* TEKS & CTA */}
               <div className="md:col-span-8 space-y-5 md:pl-4">
                 <p className="text-sm leading-relaxed text-[#4B5563] md:text-base">
                   S.Si.D. who prioritizes data quality before visualization; cleaning and validating records in
@@ -1627,7 +1624,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 02 · ABOUT & APPROACH (HAIRLINE EDITORIAL) */}
+        {/* 02 · ABOUT & APPROACH */}
         <section id="about" className="border-t border-[#5B7C99]/20 bg-[#F2F5F8]/60 px-6 py-20">
           <div className="mx-auto max-w-6xl">
             <motion.div {...fadeUp} className="grid gap-10 md:grid-cols-12">
@@ -1671,7 +1668,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 03 · FEATURED CASE STUDIES (POWER BI HR + EXCEL RETAIL) */}
+        {/* 03 · FEATURED CASE STUDIES */}
         <section id="featured-projects" className="px-6 py-24">
           <div className="mx-auto max-w-6xl">
             <motion.div
@@ -1691,7 +1688,7 @@ export default function App() {
               </p>
             </motion.div>
 
-            {/* FEATURED 01: HR EMPLOYEE ATTRITION (POWER BI) */}
+            {/* FEATURED 01: HR EMPLOYEE ATTRITION */}
             <motion.article
               {...fadeUp}
               className="grid gap-10 border-b border-[#5B7C99]/25 pb-16 lg:grid-cols-12 items-start"
@@ -1764,7 +1761,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* KOLOM KANAN: DASHBOARD TOGGLE + ZOOM */}
               <div className="lg:col-span-5 border border-[#5B7C99]/30 bg-[#F2F5F8] p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#5B7C99]/20 pb-3 text-[11px] font-medium text-[#5B7C99]">
                   <span className="uppercase tracking-wider">Dashboard Preview</span>
@@ -1843,7 +1839,7 @@ export default function App() {
               </div>
             </motion.article>
 
-            {/* FEATURED 02: RETAIL SALES & RETURN RATE (MS EXCEL) */}
+            {/* FEATURED 02: RETAIL SALES */}
             <motion.article
               {...fadeUp}
               className="grid gap-10 pt-16 lg:grid-cols-12 items-start"
@@ -1946,7 +1942,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 04 · RESEARCH & FORECASTING (INDEX ROWS) */}
+        {/* 04 · RESEARCH & FORECASTING */}
         <section id="data-projects" className="border-t border-[#5B7C99]/20 bg-[#F2F5F8]/50 px-6 py-24">
           <div className="mx-auto max-w-6xl">
             <motion.div {...fadeUp} className="mb-10">
@@ -2005,7 +2001,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 05 · EXPERIENCE (SEAL × DISKOMINFO) */}
+        {/* 05 · EXPERIENCE */}
         <section id="experience" className="px-6 py-24">
           <div className="mx-auto max-w-6xl">
             <motion.div {...fadeUp} className="mb-10">
@@ -2099,7 +2095,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 06 · LEADERSHIP, SPEAKING & PR (CURATED STRIP) */}
+        {/* 06 · LEADERSHIP, SPEAKING & PR */}
         <section id="creative-pr" className="border-t border-[#5B7C99]/20 bg-[#F2F5F8]/50 px-6 py-20">
           <div className="mx-auto max-w-6xl">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
@@ -2185,16 +2181,7 @@ export default function App() {
                     <ul className="mt-4 space-y-2.5 text-xs text-[#4B5563]">
                       {cat.items.map((it) => (
                         <li key={it.label} className="flex items-center gap-2.5">
-                          {it.logo ? (
-                            <img
-                              src={it.logo}
-                              alt=""
-                              aria-hidden="true"
-                              className="h-3.5 w-3.5 flex-shrink-0 object-contain opacity-85"
-                            />
-                          ) : (
-                            <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#5B7C99]" />
-                          )}
+                          <span className="flex-shrink-0 text-[#5B7C99]">{it.icon}</span>
                           <span>{it.label}</span>
                         </li>
                       ))}
@@ -2240,18 +2227,16 @@ export default function App() {
           </div>
         </section>
 
-        {/* CONTACT (SITTING ON BORDER · NO 08 / FIG. 08 · NO TEXT BOXES) */}
-        <section id="contact" className="bg-[#0E1721] px-6 pb-20 pt-20 text-[#FBFBF9] md:pt-36">
+        {/* CONTACT */}
+        <section id="contact" className="bg-[#0E1721] px-6 pb-20 pt-24 text-[#FBFBF9] md:pt-44">
           <div className="relative mx-auto max-w-5xl">
-            {/* Foto cutout duduk di border kiri */}
             <img
               src={connectSitting}
               alt="Dian Ayu Fauziah sitting and pointing to Let's Connect"
-              className="pointer-events-none mx-auto -mb-10 w-56 select-none drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)] md:absolute md:-top-32 md:left-6 md:mb-0 md:w-72"
+              className="pointer-events-none mx-auto -mb-10 w-56 select-none drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)] md:absolute md:-top-40 md:left-4 md:mb-0 md:w-72"
             />
 
-            {/* Card gelap */}
-            <div className="rounded-2xl border border-[#5B7C99]/40 bg-[#182635] px-6 pb-10 pt-14 md:py-14 md:pl-[330px] md:pr-12">
+            <div className="rounded-2xl border border-[#5B7C99]/40 bg-[#182635] px-6 pb-10 pt-14 md:py-14 md:pl-[310px] md:pr-12">
               <p className="text-xs font-medium uppercase tracking-[0.28em] text-[#A7C1D6]">
                 Let’s Connect
               </p>
@@ -2320,7 +2305,6 @@ export default function App() {
         © 2026 Dian Ayu Fauziah — Data Analytics Portfolio
       </footer>
 
-      {/* LIGHTBOX ZOOM MODAL */}
       {zoomOpen && (
         <div
           onClick={() => setZoomOpen(false)}
