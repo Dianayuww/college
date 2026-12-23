@@ -1188,6 +1188,7 @@ import {
   ArrowUpRight,
   ZoomIn,
   X,
+  Phone,
 } from 'lucide-react'
 
 import profileDusty from './assets/profile_dusty.jpeg'
@@ -1205,6 +1206,8 @@ import majadigiLogo from './assets/majadigi.png'
 import hmpImage from './assets/humas2.jpeg'
 import wmImage from './assets/wmk all.jpeg'
 import banacleImage from './assets/banacle2.jpeg'
+// Tambahkan file PNG transparan foto duduk lo di src/assets/
+import connectSitting from './assets/connect_sitting.png'
 
 const navItems = [
   { label: 'About', href: '#about' },
@@ -1403,6 +1406,49 @@ const certificationsBadges = [
     year: '2024',
     link: 'https://www.credly.com/badges/19e1ac4c-20ba-4bbc-983c-830b0632ee86/public_url',
     logo: 'https://api.iconify.design/logos/aws.svg',
+  },
+]
+
+const skillCategories = [
+  {
+    icon: <Database size={18} />,
+    title: 'Analysis & SQL',
+    items: [
+      { label: 'SQL (PostgreSQL, MySQL)', logo: 'https://cdn.simpleicons.org/postgresql/5B7C99' },
+      { label: 'Python (Pandas, NumPy)', logo: 'https://cdn.simpleicons.org/python/5B7C99' },
+      { label: 'MS Excel (Pivot, XLOOKUP)', logo: 'https://cdn.simpleicons.org/microsoftexcel/5B7C99' },
+      { label: 'Data Cleaning & Audit', logo: null },
+    ],
+  },
+  {
+    icon: <PieChart size={18} />,
+    title: 'BI & Visualization',
+    items: [
+      { label: 'Power BI (Power Query, DAX)', logo: 'https://cdn.simpleicons.org/powerbi/5B7C99' },
+      { label: 'Metabase Dashboards', logo: 'https://cdn.simpleicons.org/metabase/5B7C99' },
+      { label: 'Tableau & Looker Studio', logo: 'https://cdn.simpleicons.org/tableau/5B7C99' },
+      { label: 'Executive KPI Reporting', logo: null },
+    ],
+  },
+  {
+    icon: <Server size={18} />,
+    title: 'Pipeline & ML',
+    items: [
+      { label: 'DBeaver & Navicat', logo: 'https://cdn.simpleicons.org/dbeaver/5B7C99' },
+      { label: 'Postman REST APIs', logo: 'https://cdn.simpleicons.org/postman/5B7C99' },
+      { label: 'Scikit-learn, XGBoost', logo: 'https://cdn.simpleicons.org/scikitlearn/5B7C99' },
+      { label: 'Prophet, LSTM & GRU', logo: null },
+    ],
+  },
+  {
+    icon: <Briefcase size={18} />,
+    title: 'Domain & Soft Skills',
+    items: [
+      { label: 'Retail Margin & Return KPI', logo: null },
+      { label: 'COGS & Pricing Analysis', logo: null },
+      { label: 'Public Relations Lead', logo: null },
+      { label: 'Stakeholder Storytelling', logo: null },
+    ],
   },
 ]
 
@@ -2130,58 +2176,26 @@ export default function App() {
               </h2>
 
               <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-                {[
-                  {
-                    icon: <Database size={18} />,
-                    title: 'Analysis & SQL',
-                    items: [
-                      'SQL (PostgreSQL, MySQL)',
-                      'Python (Pandas, NumPy)',
-                      'MS Excel (Pivot, XLOOKUP)',
-                      'Data Cleaning & Audit',
-                    ],
-                  },
-                  {
-                    icon: <PieChart size={18} />,
-                    title: 'BI & Visualization',
-                    items: [
-                      'Power BI (Power Query, DAX)',
-                      'Metabase Dashboards',
-                      'Tableau & Looker Studio',
-                      'Executive KPI Reporting',
-                    ],
-                  },
-                  {
-                    icon: <Server size={18} />,
-                    title: 'Pipeline & ML',
-                    items: [
-                      'DBeaver & Navicat',
-                      'Postman REST APIs',
-                      'Scikit-learn, XGBoost',
-                      'Prophet, LSTM & GRU',
-                    ],
-                  },
-                  {
-                    icon: <Briefcase size={18} />,
-                    title: 'Domain & Soft Skills',
-                    items: [
-                      'Retail Margin & Return KPI',
-                      'COGS & Pricing Analysis',
-                      'Public Relations Lead',
-                      'Stakeholder Storytelling',
-                    ],
-                  },
-                ].map((cat) => (
+                {skillCategories.map((cat) => (
                   <div key={cat.title} className="border-t-2 border-[#5B7C99]/40 pt-4">
                     <div className="flex items-center gap-2 text-[#5B7C99]">
                       {cat.icon}
                       <h3 className="font-serif text-lg font-bold text-[#1E2B38]">{cat.title}</h3>
                     </div>
-                    <ul className="mt-4 space-y-2 text-xs text-[#4B5563]">
+                    <ul className="mt-4 space-y-2.5 text-xs text-[#4B5563]">
                       {cat.items.map((it) => (
-                        <li key={it} className="flex items-center gap-2">
-                          <span className="h-1 w-1 rounded-full bg-[#5B7C99]" />
-                          <span>{it}</span>
+                        <li key={it.label} className="flex items-center gap-2.5">
+                          {it.logo ? (
+                            <img
+                              src={it.logo}
+                              alt=""
+                              aria-hidden="true"
+                              className="h-3.5 w-3.5 flex-shrink-0 object-contain opacity-85"
+                            />
+                          ) : (
+                            <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#5B7C99]" />
+                          )}
+                          <span>{it.label}</span>
                         </li>
                       ))}
                     </ul>
@@ -2226,55 +2240,83 @@ export default function App() {
           </div>
         </section>
 
-        {/* 08 · CONTACT */}
-        <section id="contact" className="bg-[#1E2B38] px-6 py-20 text-[#FBFBF9]">
-          <div className="mx-auto max-w-4xl text-center space-y-6">
-            <p className="text-xs uppercase tracking-[0.25em] text-[#A7C1D6]">Let’s Connect</p>
-            <h2 className="font-serif text-4xl md:text-5xl">
-              Open to Data Analyst &amp; Business Intelligence roles.
-            </h2>
-            <p className="text-sm text-slate-300">
-              Based in Serang, Banten · Open to Relocation
-            </p>
+        {/* CONTACT (SITTING ON BORDER · NO 08 / FIG. 08 · NO TEXT BOXES) */}
+        <section id="contact" className="bg-[#0E1721] px-6 pb-20 pt-20 text-[#FBFBF9] md:pt-36">
+          <div className="relative mx-auto max-w-5xl">
+            {/* Foto cutout duduk di border kiri */}
+            <img
+              src={connectSitting}
+              alt="Dian Ayu Fauziah sitting and pointing to Let's Connect"
+              className="pointer-events-none mx-auto -mb-10 w-56 select-none drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)] md:absolute md:-top-32 md:left-6 md:mb-0 md:w-72"
+            />
 
-            <div className="flex flex-wrap justify-center gap-6 pt-2 text-xs">
-              <a
-                href="mailto:dianayufauziahh@gmail.com"
-                className="inline-flex items-center gap-2 hover:text-[#A7C1D6]"
-              >
-                <Mail size={14} /> dianayufauziahh@gmail.com
-              </a>
-              <a
-                href="https://www.linkedin.com/in/dian-ayu-fauziah-986708311/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#A7C1D6]"
-              >
-                <Linkedin size={14} /> LinkedIn
-              </a>
-              <a
-                href="https://github.com/Dianayuww"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#A7C1D6]"
-              >
-                <Github size={14} /> GitHub
-              </a>
-              <a
-                href="https://died-iaryyy.medium.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#A7C1D6]"
-              >
-                <BookOpen size={14} /> Medium
-              </a>
+            {/* Card gelap */}
+            <div className="rounded-2xl border border-[#5B7C99]/40 bg-[#182635] px-6 pb-10 pt-14 md:py-14 md:pl-[330px] md:pr-12">
+              <p className="text-xs font-medium uppercase tracking-[0.28em] text-[#A7C1D6]">
+                Let’s Connect
+              </p>
+
+              <h2 className="mt-3 max-w-lg font-serif text-3xl leading-[1.12] text-[#FBFBF9] md:text-5xl">
+                Open to Data Analyst &amp; Business Intelligence roles.
+              </h2>
+
+              <p className="mt-3 text-sm text-slate-300">
+                Based in Serang, Banten · Open to Relocation
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-[#FBFBF9]">
+                <a
+                  href="mailto:dianayufauziahh@gmail.com"
+                  className="inline-flex items-center gap-2 transition hover:text-[#A7C1D6]"
+                >
+                  <Mail size={15} className="text-[#A7C1D6]" />
+                  <span>dianayufauziahh@gmail.com</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/dian-ayu-fauziah-986708311/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition hover:text-[#A7C1D6]"
+                >
+                  <Linkedin size={15} className="text-[#A7C1D6]" />
+                  <span>LinkedIn</span>
+                </a>
+
+                <a
+                  href="https://github.com/Dianayuww"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition hover:text-[#A7C1D6]"
+                >
+                  <Github size={15} className="text-[#A7C1D6]" />
+                  <span>GitHub</span>
+                </a>
+
+                <a
+                  href="https://died-iaryyy.medium.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition hover:text-[#A7C1D6]"
+                >
+                  <BookOpen size={15} className="text-[#A7C1D6]" />
+                  <span>Medium</span>
+                </a>
+
+                <a
+                  href="tel:+6285184665784"
+                  className="inline-flex items-center gap-2 transition hover:text-[#A7C1D6]"
+                >
+                  <Phone size={15} className="text-[#A7C1D6]" />
+                  <span>+62 851-8466-5784</span>
+                </a>
+              </div>
             </div>
-            <p className="text-xs text-slate-400">+62 851-8466-5784</p>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-white/10 bg-[#18232E] py-5 text-center text-[11px] text-slate-400">
+      <footer className="border-t border-white/10 bg-[#0B121A] py-5 text-center text-[11px] text-slate-400">
         © 2026 Dian Ayu Fauziah — Data Analytics Portfolio
       </footer>
 
